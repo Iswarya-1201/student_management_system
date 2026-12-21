@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Student Dashboard</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div class="dashboard">
+<h2>Student Dashboard</h2>
+<p>Welcome, <b th:text="${studentName}"></b></p>
+<div class="cards">
+<div class="card">
+<h3>Personal Information</h3>
+<p>Status: <span th:if="${personal == null}" class="pending">Pending</span><span th:if="${personal != null}" class="completed">Completed</span></p>
+<div th:if="${personal != null}" class="details">
+<p><b>Name:</b> <span th:text="${personal.fullName}"></span></p>
+<p><b>Date of Birth:</b> <span th:text="${personal.dob}"></span></p>
+<p><b>Gender:</b> <span th:text="${personal.gender}"></span></p>
+<p><b>Mobile:</b> <span th:text="${personal.mobile}"></span></p>
+<p><b>Email:</b> <span th:text="${personal.email}"></span></p>
+<p><b>Address:</b> <span th:text="${personal.address}"></span></p>
+<form th:action="@{/delete/personal}" method="post"><button class="delete" type="submit">Delete Details</button></form>
+</div>
+<a th:href="@{/personal}"><button th:text="${personal == null ? 'Open Form' : 'Update Form'}"></button></a>
+</div>
+<div class="card">
+<h3>Previous Educational Information</h3>
+<p>Status: <span th:if="${education == null}" class="pending">Pending</span><span th:if="${education != null}" class="completed">Completed</span></p>
+<div th:if="${education != null}" class="details">
+<p><b>10th School:</b> <span th:text="${education.tenthSchool}"></span></p>
+<p><b>10th Percentage:</b> <span th:text="${education.tenthPercentage}"></span></p>
+<p><b>12th School:</b> <span th:text="${education.twelfthSchool}"></span></p>
+<p><b>12th Percentage:</b> <span th:text="${education.twelfthPercentage}"></span></p>
+<p><b>UG College:</b> <span th:text="${education.ugCollege}"></span></p>
+<p><b>UG Degree:</b> <span th:text="${education.ugDegree}"></span></p>
+<p><b>UG Percentage:</b> <span th:text="${education.ugPercentage}"></span></p>
+<form th:action="@{/delete/education}" method="post"><button class="delete" type="submit">Delete Details</button></form>
+</div>
+<a th:href="@{/education}"><button th:text="${education == null ? 'Open Form' : 'Update Form'}"></button></a>
+</div>
+<div class="card">
+<h3>Extracurricular Information</h3>
+<p>Status: <span th:if="${extracurricular == null}" class="pending">Pending</span><span th:if="${extracurricular != null}" class="completed">Completed</span></p>
+<div th:if="${extracurricular != null}" class="details">
+<p><b>Activity:</b> <span th:text="${extracurricular.activityName}"></span></p>
+<p><b>Competition:</b> <span th:text="${extracurricular.competitionName}"></span></p>
+<p><b>Achievement:</b> <span th:text="${extracurricular.achievement}"></span></p>
+<p><b>Certificate:</b> <span th:text="${extracurricular.certificateDetails}"></span></p>
+<form th:action="@{/delete/extracurricular}" method="post"><button class="delete" type="submit">Delete Details</button></form>
+</div>
+<a th:href="@{/extracurricular}"><button th:text="${extracurricular == null ? 'Open Form' : 'Update Form'}"></button></a>
+</div>
+</div>
+<a th:href="@{/logout}">Logout</a>
+</div>
+</body></html>

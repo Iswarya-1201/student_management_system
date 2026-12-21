@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Extracurricular Information</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+<h2>Extracurricular Information</h2>
+<form th:action="@{/extracurricular}" method="post">
+<input type="text" name="activityName" placeholder="Activity Name" required>
+<input type="text" name="competitionName" placeholder="Competition Name">
+<input type="text" name="achievement" placeholder="Achievement">
+<input type="text" name="certificateDetails" placeholder="Certificate Details">
+<button type="submit">Submit</button>
+</form><a th:href="@{/dashboard}">Back to Dashboard</a>
+</div></body></html>

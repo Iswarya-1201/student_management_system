@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; color: #222; }
+.container { background: white; max-width: 480px; margin: 35px auto; padding: 25px; border: 1px solid #ddd; border-radius: 8px; }
+h2 { text-align: center; }
+input, textarea { width: 100%; padding: 11px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
+textarea { min-height: 80px; }
+button { padding: 10px 16px; border: 0; border-radius: 4px; background: #2878c8; color: white; cursor: pointer; margin: 8px 0; }
+.dashboard { max-width: 1150px; margin: auto; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 25px 0; align-items: start; }
+.card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 18px; min-width: 0; }
+.card h3 { min-height: 42px; }
+.details { border-top: 1px solid #ddd; margin-top: 12px; padding-top: 8px; overflow-wrap: anywhere; }
+.pending { color: #b36b00; font-weight: bold; }
+.completed { color: #16833a; font-weight: bold; }
+.delete { background: #c0392b; }
+.success { color: green; }
+.error { color: #c0392b; }
+@media (max-width: 850px) { .cards { grid-template-columns: 1fr; } }

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Educational Information</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+<h2>Previous Educational Information</h2>
+<form th:action="@{/education}" method="post">
+<input type="text" name="tenthSchool" placeholder="10th School Name" required>
+<input type="text" name="tenthPercentage" placeholder="10th Percentage" required>
+<input type="text" name="twelfthSchool" placeholder="12th School Name" required>
+<input type="text" name="twelfthPercentage" placeholder="12th Percentage" required>
+<input type="text" name="ugCollege" placeholder="UG College Name" required>
+<input type="text" name="ugDegree" placeholder="UG Degree" required>
+<input type="text" name="ugPercentage" placeholder="UG Percentage" required>
+<button type="submit">Submit</button>
+</form><a th:href="@{/dashboard}">Back to Dashboard</a>
+</div></body></html>

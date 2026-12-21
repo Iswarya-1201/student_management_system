@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .admin-summary { display:flex; gap:18px; flex-wrap:wrap; margin:20px 0; }
+        .summary-box { background:#fff; border:1px solid #ddd; border-radius:8px; padding:16px 22px; min-width:180px; }
+        .summary-box strong { display:block; font-size:25px; margin-top:6px; color:#198754; }
+        .admin-student { background:#fff; border:1px solid #ddd; border-radius:8px; padding:18px; margin:18px 0; }
+        .admin-student h3 { margin-top:0; }
+        .admin-sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:15px; }
+        .admin-section { border:1px solid #ddd; border-radius:6px; padding:12px; }
+        .admin-section p { margin:8px 0; }
+        .admin-section h4 { margin:0 0 10px; }
+        .completed { color:#198754; font-weight:bold; }
+        .pending { color:#dc3545; font-weight:bold; }
+        .no-students { background:#fff; padding:20px; border-radius:8px; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, <b th:text="${adminName}"></b></p>
+    <p>View students who have submitted their information. This page is view-only.</p>
+
+    <div class="admin-summary">
+        <div class="summary-box">Total Students<strong th:text="${studentCount}"></strong></div>
+        <div class="summary-box">Fully Completed<strong th:text="${fullyCompletedCount}"></strong></div>
+    </div>
+
+    <h3>Student Completion Details</h3>
+    <div th:if="${#lists.isEmpty(studentDetails)}" class="no-students">
+        No student accounts are available yet.
+    </div>
+
+    <div th:each="item : ${studentDetails}" class="admin-student">
+        <h3 th:text="${item.student.fullName}"></h3>
+        <p><b>Email:</b> <span th:text="${item.student.email}"></span></p>
+        <p><b>Overall Status:</b>
+            <span th:if="${item.fullyCompleted}" class="completed">Completed all sections</span>
+            <span th:unless="${item.fullyCompleted}" class="pending">Not yet completed</span>
+        </p>
+
+        <div class="admin-sections">
+            <div class="admin-section">
+                <h4>Personal Information</h4>
+                <p><b>Status:</b>
+                    <span th:if="${item.personal != null}" class="completed">Completed</span>
+                    <span th:unless="${item.personal != null}" class="pending">Pending</span>
+                </p>
+                <div th:if="${item.personal != null}">
+                    <p><b>Name:</b> <span th:text="${item.personal.fullName}"></span></p>
+                    <p><b>Date of Birth:</b> <span th:text="${item.personal.dob}"></span></p>
+                    <p><b>Gender:</b> <span th:text="${item.personal.gender}"></span></p>
+                    <p><b>Mobile:</b> <span th:text="${item.personal.mobile}"></span></p>
+                    <p><b>Email:</b> <span th:text="${item.personal.email}"></span></p>
+                    <p><b>Address:</b> <span th:text="${item.personal.address}"></span></p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>Previous Educational Information</h4>
+                <p><b>Status:</b>
+                    <span th:if="${item.education != null}" class="completed">Completed</span>
+                    <span th:unless="${item.education != null}" class="pending">Pending</span>
+                </p>
+                <div th:if="${item.education != null}">
+                    <p><b>10th School:</b> <span th:text="${item.education.tenthSchool}"></span></p>
+                    <p><b>10th Percentage:</b> <span th:text="${item.education.tenthPercentage}"></span></p>
+                    <p><b>12th School:</b> <span th:text="${item.education.twelfthSchool}"></span></p>
+                    <p><b>12th Percentage:</b> <span th:text="${item.education.twelfthPercentage}"></span></p>
+                    <p><b>UG College:</b> <span th:text="${item.education.ugCollege}"></span></p>
+                    <p><b>UG Degree:</b> <span th:text="${item.education.ugDegree}"></span></p>
+                    <p><b>UG Percentage:</b> <span th:text="${item.education.ugPercentage}"></span></p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>Extracurricular Information</h4>
+                <p><b>Status:</b>
+                    <span th:if="${item.extracurricular != null}" class="completed">Completed</span>
+                    <span th:unless="${item.extracurricular != null}" class="pending">Pending</span>
+                </p>
+                <div th:if="${item.extracurricular != null}">
+                    <p><b>Activity:</b> <span th:text="${item.extracurricular.activityName}"></span></p>
+                    <p><b>Competition:</b> <span th:text="${item.extracurricular.competitionName}"></span></p>
+                    <p><b>Achievement:</b> <span th:text="${item.extracurricular.achievement}"></span></p>
+                    <p><b>Certificate:</b> <span th:text="${item.extracurricular.certificateDetails}"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+</body>
+</html>
